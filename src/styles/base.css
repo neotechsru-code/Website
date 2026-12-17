@@ -1,0 +1,247 @@
+:root {
+  --ivory: #faf8f3;
+  --champagne: #f1eae0;
+  --warm-white: #ffffff;
+  --charcoal: #34312e;
+  --taupe: #81766c;
+  --gold: #c6ae83;
+  --rose: #c8a49b;
+  --sage: #a6aa95;
+  --beige: #e7ddd0;
+
+  --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --serif-display: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --script: 'Great Vibes', cursive;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--ivory);
+  color: var(--charcoal);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- typographic primitives ---------- */
+
+.label {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.label--gold {
+  color: var(--gold);
+}
+
+.heading-xl {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+}
+
+.heading-lg {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  line-height: 1.12;
+}
+
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.lead {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--taupe);
+  letter-spacing: 0.01em;
+}
+
+.rule {
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  border: none;
+  margin: 0 auto;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 1.05rem 2.2rem;
+  border: 1px solid var(--gold);
+  color: var(--charcoal);
+  background: transparent;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--warm-white);
+  transform: translateY(-2px);
+}
+
+.btn--solid {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--ivory);
+}
+
+.btn--solid:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.5;
+}
+
+/* ---------- image treatment ---------- */
+
+.ph {
+  overflow: hidden;
+  background: var(--beige);
+}
+
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph--caption::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(250, 248, 243, 0.35);
+  pointer-events: none;
+}
+
+/* ---------- scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal--img {
+  transform: translateY(0) scale(0.985);
+}
+
+.reveal--img img {
+  transform: scale(1.06);
+  transition: transform 1.3s var(--ease);
+}
+
+.reveal--img.is-visible img {
+  transform: scale(1);
+}
+
+/* ---------- section shell ---------- */
+
+.section {
+  padding: clamp(4.5rem, 10vw, 8.5rem) clamp(1.4rem, 6vw, 5rem);
+  position: relative;
+}
+
+.section--champagne {
+  background: var(--champagne);
+}
+
+.section--white {
+  background: var(--warm-white);
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto clamp(2.5rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.section-head .label {
+  display: block;
+  margin-bottom: 1.4rem;
+}
+
+.section-head .heading-lg {
+  color: var(--charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal--img img,
+  .btn {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
